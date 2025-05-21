@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "593518291364",
+    "project_id": "inspekta-house",
+    "storage_bucket": "inspekta-house.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:593518291364:android:f1a9124aefe785798e7931",
+        "android_client_info": {
+          "package_name": "com.tracky.inspekta_house"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBkOqO7A3Drxrmn7L7omvUJ_H_nw6gX3k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,20 +1,41 @@
-import 'package:camera/camera.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
-import 'package:house_tracky/screens/screen_image_scan.dart';
-import 'package:house_tracky/service/service_camera.dart';
-import 'package:house_tracky/theme.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:inspekta_house/screens/screen_image_scan.dart';
+import 'package:inspekta_house/service/service_camera.dart';
+import 'package:inspekta_house/service/service_remote_config.dart';
+import 'package:inspekta_house/theme.dart';
+
+import 'firebase_options.dart';
 
 /*============================Main Parent Widget===============================*/
 class MyApp extends StatelessWidget {
-
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'House Tracky',
+      title: 'Inspekta',
       theme: MyTheme.theme,
-      home: const ScreenImageScan(),
+
+      home: ScreenUtilInit(
+        designSize: const Size(340, 690),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        // Use builder only if you need to use library outside ScreenUtilInit context
+        builder: (_, child) {
+          return MaterialApp(
+            theme: ThemeData(
+              primarySwatch: Colors.blue,
+              textTheme: Typography.englishLike2018.apply(fontSizeFactor: 1.sp),
+            ),
+            home: child,
+          );
+        },
+        child: const ScreenImageScan(),
+      ),
     );
   }
 }
@@ -22,7 +43,24 @@ class MyApp extends StatelessWidget {
 /*==================================ENTRY======================================*/
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      systemStatusBarContrastEnforced: false,
+      systemNavigationBarContrastEnforced: false,
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: Brightness.dark,
+    ),
+  );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+    demoProjectId: "demo-inspekta-house",
+  );
+  final config = RemoteConfigService();
+  await config.initialize();
   await ServiceCamera().init();
   runApp(const MyApp());
 }

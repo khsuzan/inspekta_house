@@ -1,0 +1,7 @@
+class ControllerImageScan {
+
+
+  void dispose(){}
+
+}
+
