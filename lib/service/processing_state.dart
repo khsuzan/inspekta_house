@@ -1,19 +1,25 @@
-import 'package:camera/camera.dart' as cm;
-import 'package:image_picker/image_picker.dart' as picker;
+import 'package:camera/camera.dart';
+
+enum Mode { video, image }
 
 sealed class ImageProcessingState {}
 
 class Initial extends ImageProcessingState {}
 
-class Captured extends ImageProcessingState {
-  final picker.XFile? picked;
-  final cm.XFile? camera;
+class MediaAvail extends ImageProcessingState {
+  final XFile file;
 
-  Captured({this.picked, this.camera});
+  MediaAvail({required this.file});
 }
 
-class Processing extends ImageProcessingState {}
+class Picked extends MediaAvail {
+  Picked({required super.file});
+}
 
-class ProcessSuccess extends ImageProcessingState {
+class Captured extends MediaAvail {
+  Captured({required super.file});
+}
 
+class ProcessSuccess extends MediaAvail {
+  ProcessSuccess({required super.file});
 }

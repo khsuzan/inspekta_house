@@ -4,7 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:inspekta_house/screens/controller_image_scan.dart';
-import 'package:inspekta_house/screens/screen_image_scan.dart';
+import 'package:inspekta_house/screens/image/controller_image.dart';
+import 'package:inspekta_house/screens/image/screen_image.dart';
+import 'package:inspekta_house/screens/screen_scan_root.dart';
+import 'package:inspekta_house/screens/video/controller_video.dart';
+import 'package:inspekta_house/screens/video/screen_video.dart';
 import 'package:inspekta_house/service/service_camera.dart';
 import 'package:inspekta_house/service/service_remote_config.dart';
 import 'package:inspekta_house/theme.dart';
@@ -35,8 +39,13 @@ class MyApp extends StatelessWidget {
             getPages: [
               GetPage(
                 name: '/',
-                page: () => ScreenImageScan(),
-                binding: BindingsBuilder.put(() => ControllerImageScan()),
+                page: () => ScreenImage(),
+                binding: BindingsBuilder.put(() => ControllerImage()),
+              ),
+              GetPage(
+                name: '/video',
+                page: () => ScreenVideo(),
+                binding: BindingsBuilder.put(() => ControllerVideo()),
               ),
             ],
           );

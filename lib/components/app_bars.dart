@@ -35,7 +35,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             // Right: Flashlight + Menu
             Row(
               children: [
-               FlashSwitch(),
                 IconButton(
                   icon: const Icon(Icons.more_vert),
                   onPressed: () {
@@ -57,16 +56,109 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
 /// ****************************************************************************
 /// Bottom bar
 /// ****************************************************************************
-class CameraControlBar extends StatelessWidget {
-  final bool isVideoMode;
+class ImageControlBar extends StatelessWidget {
+  final VoidCallback onToggleVideo;
+  final VoidCallback onCapturePressed;
+  final VoidCallback onGalleryPressed;
+
+  const ImageControlBar({
+    super.key,
+    required this.onToggleVideo,
+    required this.onCapturePressed,
+    required this.onGalleryPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Left: Toggle to video/camera mode
+            _secondaryButton(),
+
+            // Center: Capture or record/stop
+            _primaryButton(),
+
+            // Right: Open gallery
+            _galleryButton(onClick: onGalleryPressed),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _primaryButton() {
+    final color = ColorFilter.mode(Colors.white, BlendMode.srcIn);
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.grey.shade400, width: 4),
+      ),
+      child: InkWell(
+        splashColor: Colors.red,
+        highlightColor: Colors.red,
+        onTap: onCapturePressed,
+        child: SizedBox(
+          width: 58.h,
+          height: 58.h,
+          child: Center(
+            child: SvgPicture.asset("assets/camera.svg", colorFilter: color),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _secondaryButton() {
+    final color = ColorFilter.mode(Colors.white, BlendMode.srcIn);
+    return GestureDetector(
+      onTap: onToggleVideo,
+      child: Container(
+        width: 48.h,
+        height: 48.h,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.transparent,
+        ),
+        child: Center(
+          child: SvgPicture.asset("assets/video.svg", colorFilter: color),
+        ),
+      ),
+    );
+  }
+
+  Widget _galleryButton({required Function() onClick}) {
+    final color = ColorFilter.mode(Colors.white, BlendMode.srcIn);
+    return GestureDetector(
+      onTap: onClick,
+      child: Container(
+        width: 48.h,
+        height: 48.h,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.transparent,
+        ),
+        child: Center(
+          child: SvgPicture.asset("assets/gallery.svg", colorFilter: color),
+        ),
+      ),
+    );
+  }
+}
+
+class VideoControlBar extends StatelessWidget {
   final bool isRecording;
   final VoidCallback onToggleMode; // Left button: Toggle camera/video mode
-  final VoidCallback onCapturePressed; // Center button: Capture photo or start/stop video
+  final VoidCallback
+  onCapturePressed; // Center button: Capture photo or start/stop video
   final VoidCallback onGalleryPressed; // Right button: Open gallery
 
-  const CameraControlBar({
+  const VideoControlBar({
     super.key,
-    required this.isVideoMode,
     required this.isRecording,
     required this.onToggleMode,
     required this.onCapturePressed,
@@ -97,7 +189,10 @@ class CameraControlBar extends StatelessWidget {
   }
 
   Widget _primaryButton() {
-    final color = ColorFilter.mode(isRecording ? Colors.red : Colors.white, BlendMode.srcIn);
+    final color = ColorFilter.mode(
+      isRecording ? Colors.red : Colors.white,
+      BlendMode.srcIn,
+    );
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -111,11 +206,16 @@ class CameraControlBar extends StatelessWidget {
           width: 58.h,
           height: 58.h,
           child: Center(
-            child: isRecording
-                ? SvgPicture.asset("assets/stop.svg", colorFilter: ColorFilter.mode(Colors.red, BlendMode.srcIn))
-                : isVideoMode
-                ? SvgPicture.asset("assets/video.svg", colorFilter: color)
-                : SvgPicture.asset("assets/camera.svg", colorFilter: color),
+            child:
+                isRecording
+                    ? SvgPicture.asset(
+                      "assets/stop.svg",
+                      colorFilter: ColorFilter.mode(
+                        Colors.red,
+                        BlendMode.srcIn,
+                      ),
+                    )
+                    : SvgPicture.asset("assets/video.svg", colorFilter: color),
           ),
         ),
       ),
@@ -134,9 +234,7 @@ class CameraControlBar extends StatelessWidget {
           color: Colors.transparent,
         ),
         child: Center(
-          child: isVideoMode
-              ? SvgPicture.asset("assets/camera.svg", colorFilter: color)
-              : SvgPicture.asset("assets/video.svg", colorFilter: color),
+          child: SvgPicture.asset("assets/camera.svg", colorFilter: color),
         ),
       ),
     );
@@ -155,6 +253,51 @@ class CameraControlBar extends StatelessWidget {
         ),
         child: Center(
           child: SvgPicture.asset("assets/gallery.svg", colorFilter: color),
+        ),
+      ),
+    );
+  }
+}
+
+class ControlBarClose extends StatelessWidget {
+  final VoidCallback onClose;
+
+  const ControlBarClose({super.key, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Center: Capture or record/stop
+            _primaryButton(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _primaryButton() {
+    final color = ColorFilter.mode(Colors.white, BlendMode.srcIn);
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.grey.shade400, width: 4),
+      ),
+      child: InkWell(
+        splashColor: Colors.red,
+        highlightColor: Colors.red,
+        onTap: onClose,
+        child: SizedBox(
+          width: 58.h,
+          height: 58.h,
+          child: Center(
+            child: SvgPicture.asset("assets/cross.svg", colorFilter: color),
+          ),
         ),
       ),
     );
