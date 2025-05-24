@@ -60,9 +60,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
 class CameraControlBar extends StatelessWidget {
   final bool isVideoMode;
   final bool isRecording;
-  final VoidCallback onToggleMode; // Left button
-  final VoidCallback onCapturePressed; // Center button
-  final VoidCallback onGalleryPressed; // Right button
+  final VoidCallback onToggleMode; // Left button: Toggle camera/video mode
+  final VoidCallback onCapturePressed; // Center button: Capture photo or start/stop video
+  final VoidCallback onGalleryPressed; // Right button: Open gallery
 
   const CameraControlBar({
     super.key,
@@ -82,10 +82,10 @@ class CameraControlBar extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Left: Toggle to video mode
+            // Left: Toggle to video/camera mode
             _secondaryButton(),
 
-            // Center: Capture or record
+            // Center: Capture or record/stop
             _primaryButton(),
 
             // Right: Open gallery
@@ -97,7 +97,7 @@ class CameraControlBar extends StatelessWidget {
   }
 
   Widget _primaryButton() {
-    final color = ColorFilter.mode(Colors.white, BlendMode.srcIn);
+    final color = ColorFilter.mode(isRecording ? Colors.red : Colors.white, BlendMode.srcIn);
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -106,15 +106,16 @@ class CameraControlBar extends StatelessWidget {
       child: InkWell(
         splashColor: Colors.red,
         highlightColor: Colors.red,
-        onTap: () {},
+        onTap: onCapturePressed,
         child: SizedBox(
           width: 58.h,
           height: 58.h,
           child: Center(
-            child:
-                isVideoMode
-                    ? SvgPicture.asset("assets/video.svg", colorFilter: color)
-                    : SvgPicture.asset("assets/camera.svg", colorFilter: color),
+            child: isRecording
+                ? SvgPicture.asset("assets/stop.svg", colorFilter: ColorFilter.mode(Colors.red, BlendMode.srcIn))
+                : isVideoMode
+                ? SvgPicture.asset("assets/video.svg", colorFilter: color)
+                : SvgPicture.asset("assets/camera.svg", colorFilter: color),
           ),
         ),
       ),
@@ -124,7 +125,7 @@ class CameraControlBar extends StatelessWidget {
   Widget _secondaryButton() {
     final color = ColorFilter.mode(Colors.white, BlendMode.srcIn);
     return GestureDetector(
-      onTap: onCapturePressed,
+      onTap: onToggleMode,
       child: Container(
         width: 48.h,
         height: 48.h,
@@ -133,10 +134,9 @@ class CameraControlBar extends StatelessWidget {
           color: Colors.transparent,
         ),
         child: Center(
-          child:
-              !isVideoMode
-                  ? SvgPicture.asset("assets/video.svg", colorFilter: color)
-                  : SvgPicture.asset("assets/camera.svg", colorFilter: color),
+          child: isVideoMode
+              ? SvgPicture.asset("assets/camera.svg", colorFilter: color)
+              : SvgPicture.asset("assets/video.svg", colorFilter: color),
         ),
       ),
     );

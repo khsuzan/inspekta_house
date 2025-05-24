@@ -1,8 +1,9 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:inspekta_house/screens/controller_image_scan.dart';
 import 'package:inspekta_house/screens/screen_image_scan.dart';
 import 'package:inspekta_house/service/service_camera.dart';
 import 'package:inspekta_house/service/service_remote_config.dart';
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Inspekta',
+      title: 'Inspekta House',
       theme: MyTheme.theme,
 
       home: ScreenUtilInit(
@@ -26,15 +27,20 @@ class MyApp extends StatelessWidget {
         splitScreenMode: true,
         // Use builder only if you need to use library outside ScreenUtilInit context
         builder: (_, child) {
-          return MaterialApp(
+          return GetMaterialApp(
             theme: ThemeData(
               primarySwatch: Colors.blue,
               textTheme: Typography.englishLike2018.apply(fontSizeFactor: 1.sp),
             ),
-            home: child,
+            getPages: [
+              GetPage(
+                name: '/',
+                page: () => ScreenImageScan(),
+                binding: BindingsBuilder.put(() => ControllerImageScan()),
+              ),
+            ],
           );
         },
-        child: const ScreenImageScan(),
       ),
     );
   }
